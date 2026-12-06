@@ -1,0 +1,27 @@
+# data, caches, runs and generated outputs never enter the repository
+/data/
+/cache/
+/runs/
+/model/
+/paper_out/
+*.ply
+*.obj
+*.stl
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.hdf5
+*.mat
+*.sofa
+*.zip
+*.csv
+*.png
+*.jpg
+*.pdf
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.DS_Store

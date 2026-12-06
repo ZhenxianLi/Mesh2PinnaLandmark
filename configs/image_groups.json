@@ -1,0 +1,68 @@
+{
+ "about": [
+  "View groups of the image line (scripts/image). A group is one network trained on the renders of one view:",
+  "the ear is turned by theta degrees about the vertical axis, then by phi degrees about the front-back axis,",
+  "and seen from +y (pinna205.image.render.View). Pose crop renders the ear as it lies in the canonical frame",
+  "of the ear cache; pose canonical first moves it onto a reference shape with the first-stage estimate",
+  "(scripts/image/canonical_pose.py). The settings of a group override the defaults; they are the fields of",
+  "pinna205.image.train.TrainConfig."
+ ],
+ "schema": "fantini2024-205",
+ "render": {
+  "px": 0.5,
+  "samples_per_px": 12.0
+ },
+ "defaults": {
+  "arch": "resunet34",
+  "channels": "dn",
+  "pretrained": true,
+  "steps": 3000,
+  "batch": 16,
+  "lr": 0.0005,
+  "wd": 0.0001,
+  "pct_start": 0.1,
+  "clip_grad": 5.0,
+  "sigma_mm": 3.0,
+  "coord_weight": 0.1,
+  "depth_head": true,
+  "depth_weight": 1.0,
+  "occl_weight": 1.0,
+  "occl_mm": 1.0,
+  "rot_deg": 10.0,
+  "scale_pct": 8.0,
+  "trans_mm": 4.0,
+  "depth_jitter": 2.0,
+  "noise": 0.02,
+  "cutout": 0.0,
+  "tta": 8,
+  "decode": "centroid",
+  "decode_sigma": 0.0,
+  "seed": 0,
+  "check_every": 500,
+  "collapse_mm": 10.0,
+  "restarts": 2
+ },
+ "groups": {
+  "resunet_crop_t0_p20": {"pose": "crop", "view": [0, 20]},
+  "resunet_crop_t25_p20": {"pose": "crop", "view": [25, 20], "decode": "dark"},
+  "resunet_crop_t40_p20": {"pose": "crop", "view": [40, 20], "decode": "dark"},
+  "resunet_crop_t40_p35": {"pose": "crop", "view": [40, 35], "decode": "dark"},
+  "resunet_canonical_t0_p0": {"pose": "canonical", "view": [0, 0], "decode": "dark"},
+  "hrnet_canonical_t0_p20": {"pose": "canonical", "view": [0, 20], "arch": "hrnet_w32", "lr": 0.001},
+  "hrnet_canonical_t0_p30": {"pose": "canonical", "view": [0, 30], "arch": "hrnet_w32", "lr": 0.001},
+  "hrnet_canonical_t0_p40": {"pose": "canonical", "view": [0, 40], "arch": "hrnet_w32", "lr": 0.001},
+  "hrnet_canonical_t10_p30": {"pose": "canonical", "view": [10, 30], "arch": "hrnet_w32", "lr": 0.001},
+  "hrnet_canonical_t25_p45": {"pose": "canonical", "view": [25, 45], "arch": "hrnet_w32", "lr": 0.001}
+ },
+ "combine": {
+  "first_stage": [
+   "resunet_crop_t0_p20",
+   "resunet_crop_t25_p20",
+   "resunet_crop_t40_p20",
+   "resunet_crop_t40_p35"
+  ],
+  "grid": {"K": [0, 20, 40, 60], "lam": [0.1, 0.3, 1.0, 3.0], "wpow": [4, 8]},
+  "ssm_weight": 2.0,
+  "pool": "point"
+ }
+}

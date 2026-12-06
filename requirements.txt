@@ -1,0 +1,8 @@
+numpy
+scipy
+trimesh
+rtree
+matplotlib
+h5py
+fast_simplification
+# the networks of the surface and image lines: torch, torchvision, timm (pip install -e .[deep,image])

@@ -1,0 +1,23 @@
+{
+ "about": "crop box of an ear in the canonical frame (mm; right ears mirrored in y): the window of the published depth images, x in [-40, 30] and z in [-37.5, 42.5], widened by the margin, with y between the two values of y_range",
+ "generated_by": "scripts/data/07_inventory.py",
+ "generated": "2026-10-04T21:59:37+02:00",
+ "code": "no commit",
+ "schema": "fantini2024-205",
+ "margin_mm": 10.0,
+ "y_range_mm": [
+  30.0,
+  130.0
+ ],
+ "lower_mm": [
+  -50.0,
+  30.0,
+  -47.5
+ ],
+ "upper_mm": [
+  40.0,
+  130.0,
+  52.5
+ ],
+ "smallest_landmark_margin_mm": 11.36
+}

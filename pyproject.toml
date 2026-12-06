@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinna205"
+version = "0.1.0"
+description = "Estimation of dense pinna landmarks from 3D head meshes"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy", "scipy", "trimesh", "rtree", "matplotlib", "h5py", "fast_simplification"]
+
+[project.optional-dependencies]
+deep = ["torch"]                          # surface line, PointNet baseline
+image = ["torch", "torchvision", "timm"]  # image line
+
+[tool.setuptools.packages.find]
+include = ["pinna205*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
