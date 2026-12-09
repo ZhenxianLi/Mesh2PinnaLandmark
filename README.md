@@ -5,7 +5,7 @@ Fantini et al. (2024) on the head meshes of the HUTUBS database and checks the a
 remaining error with boundary-element simulations.
 
 Status: the estimator, its baselines and the acoustic evaluation have been run; they are the subject of the paper
-cited below. Every system was cross-validated in five folds on the 110 pinnae of the benchmark (the networks on
+cited below (arXiv:2612.12910). Every system was cross-validated in five folds on the 110 pinnae of the benchmark (the networks on
 rented GPU machines in October 2026), and the boundary-element simulations of the acoustic evaluation are complete.
 `experiments/REGISTRY.md` holds the rules fixed before the runs and their recorded changes, `experiments/LOG.md`
 the record of the runs.
@@ -202,14 +202,17 @@ published under CC BY 4.0, which must be credited when they are used:
 
 ## Citation
 
-If you use this code or the released data, please cite the paper (the entry will be completed when the
-arXiv number is assigned):
+If you use this code or the released data, please cite the paper, arXiv:2612.12910
+(https://arxiv.org/abs/2612.12910):
 
     @misc{hutubs205,
       title         = {Estimation of Dense Pinna Landmarks from {3D} Head Meshes},
       author        = {Li, Zhenxian and Zhu, Yi and Bao, Yuanyuan},
-      eprint        = {XXXX.XXXXX},
-      archivePrefix = {arXiv}
+      year          = {2026},
+      eprint        = {2612.12910},
+      archivePrefix = {arXiv},
+      primaryClass  = {cs.CV},
+      doi           = {10.48550/arXiv.2612.12910}
     }
 
 and the two data sources above. The archives have their own DOI, https://doi.org/10.5281/zenodo.24894321.
